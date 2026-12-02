@@ -37,17 +37,3 @@ With Anki and AnkiConnect running, `npm run mcp:smoke` must prove the MCP transp
 For user-facing changes, run `npm run electron:dev` and inspect the actual Electron surface. Exercise the affected generation, review, editing, rejection, and delivery path. Perform a real Anki write only with explicit authority, then confirm that approved cards appear exactly once and unresolved cards do not appear.
 
 For installed-runtime proof, update the source pin in `~/nix-config`, run `ns`, launch the system `anki-card-forge`, and verify the affected surface there.
-
-<!-- clai:instructions:coding:start -->
-<!-- source-sha256:a659a7de02b20fddaff37dbba7702b2692d5d9c67aba83d813cd9d20c3254525 -->
-## Engineering Principles
-
-- **Modern and idiomatic:** Use current, supported language, framework, and platform conventions. Match surrounding code when it is sound; do not reproduce obsolete patterns merely for consistency.
-- **Lean end state:** Implement the intended final design directly. Remove superseded code, compatibility paths, shims, flags, dependencies, comments, documentation, and configuration unless compatibility or migration is an explicit requirement. Git preserves history; current files describe only the current system.
-- **Simple and explicit:** Use the least code and fewest moving parts that solve the problem. Prefer clear contracts, bounded resources, observable state, and existing project or platform primitives over speculative abstractions.
-- **Efficient by design:** Avoid repeated work and unnecessary process, file, database, or network round trips. Reuse long-lived resources, batch small operations, stream large inputs, and keep concurrency, buffering, and retries bounded.
-- **Evidence-led performance:** Set budgets and measure realistic workloads before optimizing. Fix algorithms, I/O, contention, and lifecycle design before micro-optimizing.
-- **Timing and state:** Use time to model time, not to infer state. When work involves polling, debounce, readiness, timeouts, TTLs, cooldowns, throttling, retries, scheduling, animation timing, or event delivery, load the `timer-inference` skill.
-- **Process identity:** Never identify a process with `pgrep -f` or `pkill -f`, and least of all over ssh: the invoking shell carries your pattern in its own command line and matches too, so a pattern kill takes the session with it and returns 255. `psfind <pattern>` lists matches while excluding its own ancestors; act on a PID you have looked at, and use `psfind -q` when a script needs them.
-- **Context economy:** Prefer quiet output on noisy commands (`-q`, filtered tails) — verbose tool output occupies session context permanently.
-<!-- clai:instructions:coding:end -->
